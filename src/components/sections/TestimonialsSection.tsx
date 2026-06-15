@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { Star, Quote } from "lucide-react";
 
 const TESTIMONIALS = [
@@ -66,24 +66,24 @@ export function TestimonialsSection() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      goNext();
-    }, 5000);
-    return () => clearInterval(intervalRef.current);
-  }, [current]);
-
-  const goTo = (i: number) => {
+  const goTo = useCallback((i: number) => {
     if (isAnimating) return;
     setIsAnimating(true);
     setTimeout(() => {
       setCurrent(i);
       setIsAnimating(false);
     }, 300);
-  };
+  }, [isAnimating]);
 
-  const goNext = () => goTo((current + 1) % TESTIMONIALS.length);
-  const goPrev = () => goTo((current - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const goNext = useCallback(() => goTo((current + 1) % TESTIMONIALS.length), [goTo, current]);
+  const goPrev = useCallback(() => goTo((current - 1 + TESTIMONIALS.length) % TESTIMONIALS.length), [goTo, current]);
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      goNext();
+    }, 5000);
+    return () => clearInterval(intervalRef.current);
+  }, [goNext]);
 
   const t = TESTIMONIALS[current];
 

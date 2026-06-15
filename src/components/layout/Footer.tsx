@@ -142,7 +142,7 @@ export function Footer() {
             </p>
             {subscribed ? (
               <div className="p-4 rounded-xl text-sm font-medium text-center" style={{ background: "rgba(212,175,55,0.1)", border: "1px solid rgba(212,175,55,0.3)", color: "var(--gold)" }}>
-                ✓ You're subscribed!
+                ✓ You&apos;re subscribed!
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="space-y-3">
